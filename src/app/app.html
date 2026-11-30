@@ -10,9 +10,10 @@
     </label>
   </div>
   <nav class="mb-4 d-flex flex-wrap" [attr.aria-label]="'APP.NAVIGATION' | translate">
-    <a class="btn btn-outline-primary mr-2 mb-2" routerLink="/destinos">{{ 'APP.DESTINATIONS' | translate }}</a>
+    <a class="btn btn-outline-primary mr-2 mb-2" routerLink="/destinos" appTracking="destinos">{{ 'APP.DESTINATIONS' | translate }}</a>
     <a class="btn btn-outline-primary mr-2 mb-2" routerLink="/login">{{ 'APP.LOGIN' | translate }}</a>
     <a class="btn btn-outline-primary mb-2" routerLink="/panel">{{ 'APP.PANEL' | translate }}</a>
   </nav>
+  <p aria-live="polite">Visitas a destinos: {{ (actividad$ | async)?.['destinos'] ?? 0 }}</p>
   <router-outlet></router-outlet>
 </main>

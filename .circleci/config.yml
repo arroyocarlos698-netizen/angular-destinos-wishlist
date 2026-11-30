@@ -1,0 +1,14 @@
+version: 2.1
+jobs:
+  verificar:
+    docker:
+      - image: cimg/node:24.11
+    steps:
+      - checkout
+      - run: npm ci
+      - run: npm run build
+      - run: npm test -- --watch=false
+workflows:
+  comprobacion:
+    jobs:
+      - verificar

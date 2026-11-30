@@ -1,5 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { Store } from '@ngrx/store';
+import { ConteosActividad } from './state/tracking.reducer';
 
 @Component({
   standalone: false,
@@ -9,6 +11,8 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class App {
   private readonly translate = inject(TranslateService);
+  private readonly store = inject(Store<{ actividad: ConteosActividad }>);
+  readonly actividad$ = this.store.select('actividad');
 
   constructor() {
     this.translate.addLangs(['es', 'en']);

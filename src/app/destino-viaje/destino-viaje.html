@@ -5,7 +5,7 @@
     <a [routerLink]="[destino.id]" class="btn btn-sm btn-outline-primary mb-3">Ver detalles</a>
     <div class="d-flex flex-wrap align-items-center mb-3" aria-label="Votos del destino">
       <button class="btn btn-sm btn-outline-success" type="button" (click)="votoAFavor.emit()" [attr.aria-label]="'Votar a favor de ' + destino.nombre">
-        👍 A favor <span class="badge badge-success">{{ destino.votosFavor }}</span>
+        👍 A favor <span class="badge badge-success" [class.voto-par]="destino.votosFavor % 2 === 0" [class.voto-impar]="destino.votosFavor % 2 !== 0">{{ destino.votosFavor }}</span>
       </button>
       <button class="btn btn-sm btn-outline-secondary ml-2" type="button" (click)="votoEnContra.emit()" [attr.aria-label]="'Votar en contra de ' + destino.nombre">
         👎 En contra <span class="badge badge-secondary">{{ destino.votosContra }}</span>

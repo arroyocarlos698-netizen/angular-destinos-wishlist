@@ -6,3 +6,10 @@
   height: 190px;
   object-fit: cover;
 }
+@keyframes destacar-par { 50% { transform: scale(1.35); } }
+@keyframes destacar-impar { 50% { transform: scale(1.35); } }
+.voto-par { animation: destacar-par 300ms ease-out; }
+.voto-impar { animation: destacar-impar 300ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .voto-par, .voto-impar { animation: none; }
+}

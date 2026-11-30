@@ -1,5 +1,8 @@
 import { isDevMode, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { AsyncPipe } from '@angular/common';
+import { TrackingDirective } from './tracking.directive';
+import { trackingReducer } from './state/tracking.reducer';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { App } from './app';
 import { Saludador } from './saludador/saludador';
@@ -34,10 +37,12 @@ export class ApiTranslationLoader extends TranslateLoader {
     HttpClientModule,
     FormsModule,
     RouterModule.forRoot(routes),
-    StoreModule.forRoot({ destinos: destinosReducer }),
+    StoreModule.forRoot({ destinos: destinosReducer, actividad: trackingReducer }),
     EffectsModule.forRoot([DestinosEffects]),
     StoreDevtoolsModule.instrument({ maxAge: 25, logOnly: !isDevMode() }),
     TranslatePipe,
+    AsyncPipe,
+    TrackingDirective,
   ],
   providers: [
     ...provideTranslateService({ loader: provideTranslateLoader(ApiTranslationLoader), fallbackLang: 'es', lang: 'es' }),

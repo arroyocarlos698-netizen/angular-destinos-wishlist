@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
@@ -22,6 +22,7 @@ export class ListaDestinos implements AfterViewInit, OnDestroy, OnInit {
   private readonly formBuilder = inject(FormBuilder);
   private readonly store = inject(Store);
   private readonly destinosApi = inject(DestinosApiService);
+  private readonly detector = inject(ChangeDetectorRef);
   destinos$: Observable<DestinoViaje[]> = this.store.select(seleccionarDestinos);
 
   formulario = this.formBuilder.group({
@@ -48,7 +49,10 @@ export class ListaDestinos implements AfterViewInit, OnDestroy, OnInit {
             : this.destinosApi.buscarCiudades(consulta).pipe(catchError(() => of([]))),
         ),
       )
-      .subscribe((sugerencias) => (this.sugerencias = sugerencias));
+      .subscribe((sugerencias) => {
+        this.sugerencias = sugerencias;
+        this.detector.markForCheck();
+      });
   }
 
   ngOnDestroy(): void {
@@ -56,7 +60,7 @@ export class ListaDestinos implements AfterViewInit, OnDestroy, OnInit {
   }
 
   elegirSugerencia(nombre: string): void {
-    this.nombreInput.nativeElement.value = nombre;
+    this.formulario.controls.nombre.setValue(nombre);
     this.sugerencias = [];
   }
 
