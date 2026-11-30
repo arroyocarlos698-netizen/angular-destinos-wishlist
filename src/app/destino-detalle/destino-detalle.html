@@ -1,0 +1,21 @@
+<ng-container *ngIf="destino$ | async as destino; else noEncontrado">
+  <article class="card shadow-sm" aria-labelledby="titulo-destino">
+    <img class="card-img-top" [src]="destino.imagenUrl" [alt]="'Paisaje de ' + destino.nombre">
+    <div class="card-body">
+      <h2 id="titulo-destino" class="h4">{{ destino.nombre }}</h2>
+      <p>Votos a favor: {{ destino.votosFavor }} · Votos en contra: {{ destino.votosContra }}</p>
+      <h3 class="h5 mt-4">Mapa de países con datos abiertos</h3>
+      <p>Este mapa de demostración muestra los límites de los países y un marcador en las coordenadas 0°, 0°.</p>
+      <mgl-map class="mapa-destino" [mapStyle]="mapStyle" [center]="center" [zoom]="1.4" aria-label="Mapa mundial con marcador">
+        <mgl-marker #marcador [lngLat]="[0, 0]"></mgl-marker>
+        <mgl-popup [marker]="marcador" [closeOnClick]="false">
+          <p class="mb-0">Hola mundo: marcador de ejemplo.</p>
+        </mgl-popup>
+      </mgl-map>
+      <a routerLink="../" class="btn btn-outline-primary">Regresar a destinos</a>
+    </div>
+  </article>
+</ng-container>
+<ng-template #noEncontrado>
+  <p role="status">No se encontró ese destino. <a routerLink="../">Volver a la lista</a></p>
+</ng-template>

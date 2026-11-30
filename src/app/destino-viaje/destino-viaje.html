@@ -2,6 +2,7 @@
   <img class="card-img-top" [src]="destino.imagenUrl" [alt]="'Paisaje de ' + destino.nombre" loading="lazy">
   <div class="card-body">
     <h3 class="h5 card-title">{{ destino.nombre }}</h3>
+    <a [routerLink]="[destino.id]" class="btn btn-sm btn-outline-primary mb-3">Ver detalles</a>
     <div class="d-flex flex-wrap align-items-center mb-3" aria-label="Votos del destino">
       <button class="btn btn-sm btn-outline-success" type="button" (click)="votoAFavor.emit()" [attr.aria-label]="'Votar a favor de ' + destino.nombre">
         👍 A favor <span class="badge badge-success">{{ destino.votosFavor }}</span>

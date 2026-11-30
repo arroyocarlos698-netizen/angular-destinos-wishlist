@@ -1,24 +1,24 @@
 import { TestBed } from '@angular/core/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { TranslateService } from '@ngx-translate/core';
 import { App } from './app';
+import { AppModule } from './app.module';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [App],
-    })
-      .compileComponents();
+      imports: [AppModule],
+      providers: [provideHttpClientTesting()],
+    }).compileComponents();
   });
 
-  it('should create the app', () => {
+  it('muestra el título traducido', async () => {
+    const translate = TestBed.inject(TranslateService);
+    translate.setTranslation('es', { APP: { TITLE: 'Destinos por conocer' } });
     const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
     await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, angular-hola-mundo');
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector('h1')?.textContent).toContain('Destinos por conocer');
   });
 });

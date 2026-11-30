@@ -7,7 +7,7 @@ describe('Saludador', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Saludador],
+      declarations: [Saludador],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Saludador);

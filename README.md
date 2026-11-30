@@ -17,6 +17,16 @@ Abre `http://localhost:4200/` en el navegador. En otra terminal, ejecuta `npm ru
 npm run build
 ```
 
+## Pruebas de extremo a extremo con Cypress
+
+En dos terminales, inicia la aplicación (`npm start`) y la API (`npm run server`). Con ambas disponibles, abre Cypress:
+
+```bash
+npm run e2e
+```
+
+También puedes ejecutar las pruebas en modo headless con `npm run e2e:run`. Los casos de `cypress/e2e/destinos.cy.ts` comprueban la carga de destinos, las sugerencias de ciudades y la validación del formulario.
+
 ## Contenidos demostrados
 
 - Bootstrap instalado como paquete npm y cargado globalmente desde `angular.json`.

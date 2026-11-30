@@ -12,6 +12,12 @@ export class DestinosApiService {
     return this.http.get<DestinoViaje[]>(this.url);
   }
 
+  buscarCiudades(consulta: string): Observable<string[]> {
+    return this.http.get<string[]>('http://localhost:3000/api/ciudades', {
+      params: { q: consulta },
+    });
+  }
+
   agregar(destino: DestinoViaje): Observable<DestinoViaje> {
     return this.http.post<DestinoViaje>(this.url, destino);
   }

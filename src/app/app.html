@@ -1,9 +1,18 @@
 <main class="container content py-4">
-  <h1 class="mb-4">Wish List: destinos por conocer</h1>
-  <nav class="mb-4 d-flex flex-wrap" aria-label="Navegación principal">
-    <a class="btn btn-outline-primary mr-2 mb-2" routerLink="/destinos">Destinos</a>
-    <a class="btn btn-outline-primary mr-2 mb-2" routerLink="/login">Iniciar sesión</a>
-    <a class="btn btn-outline-primary mb-2" routerLink="/panel">Panel protegido</a>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">{{ 'APP.TITLE' | translate }}</h1>
+    <label for="idioma" class="d-flex align-items-center mb-0">
+      <span class="mr-2">{{ 'APP.LANGUAGE' | translate }}</span>
+      <select id="idioma" class="form-control" (change)="cambiarIdioma($event)" aria-label="Seleccionar idioma">
+        <option value="es" selected>Español</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+  </div>
+  <nav class="mb-4 d-flex flex-wrap" [attr.aria-label]="'APP.NAVIGATION' | translate">
+    <a class="btn btn-outline-primary mr-2 mb-2" routerLink="/destinos">{{ 'APP.DESTINATIONS' | translate }}</a>
+    <a class="btn btn-outline-primary mr-2 mb-2" routerLink="/login">{{ 'APP.LOGIN' | translate }}</a>
+    <a class="btn btn-outline-primary mb-2" routerLink="/panel">{{ 'APP.PANEL' | translate }}</a>
   </nav>
   <router-outlet></router-outlet>
 </main>
