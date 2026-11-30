@@ -1,25 +1,29 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
 import { DestinoViaje } from '../models/destino-viaje.model';
+import { agregarDestino, cargarDestinos, eliminarDestino, reiniciarVotos, votarAFavor as votarAFavorAction, votarEnContra as votarEnContraAction } from '../state/destinos.actions';
+import { seleccionarDestinos } from '../state/destinos.selectors';
 
-@Component({
-  standalone: false,
-  selector: 'app-lista-destinos',
-  templateUrl: './lista-destinos.html',
-  styleUrl: './lista-destinos.css',
-})
-export class ListaDestinos {
-  destinos: DestinoViaje[] = [
-    new DestinoViaje(
-      'Buenos Aires',
-      'https://images.unsplash.com/photo-1589909202802-8f4aadce1849?auto=format&fit=crop&w=900&q=80',
-    ),
-  ];
+@Component({ standalone: false, selector: 'app-lista-destinos', templateUrl: './lista-destinos.html', styleUrl: './lista-destinos.css' })
+export class ListaDestinos implements OnInit {
+  private readonly store = inject(Store);
+  destinos$: Observable<DestinoViaje[]> = this.store.select(seleccionarDestinos);
+  ngOnInit(): void { this.store.dispatch(cargarDestinos()); }
+  agregar(destino: DestinoViaje): void { this.store.dispatch(agregarDestino({ destino })); }
+  eliminar(destino: DestinoViaje): void {
+    this.store.dispatch(eliminarDestino({ destino }));
+  }
 
-  guardar(nombre: string, imagenUrl: string): void {
-    const nombreLimpio = nombre.trim();
-    const imagenLimpia = imagenUrl.trim();
-    if (!nombreLimpio || !imagenLimpia) return;
+  votarAFavor(destino: DestinoViaje): void {
+    if (destino.id) this.store.dispatch(votarAFavorAction({ id: destino.id }));
+  }
 
-    this.destinos.push(new DestinoViaje(nombreLimpio, imagenLimpia));
+  votarEnContra(destino: DestinoViaje): void {
+    if (destino.id) this.store.dispatch(votarEnContraAction({ id: destino.id }));
+  }
+
+  reiniciarContadores(): void {
+    this.store.dispatch(reiniciarVotos());
   }
 }

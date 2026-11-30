@@ -1,4 +1,4 @@
-import { Component, HostBinding, Input } from '@angular/core';
+import { Component, EventEmitter, HostBinding, Input, Output } from '@angular/core';
 import { DestinoViaje } from '../models/destino-viaje.model';
 
 @Component({
@@ -9,5 +9,8 @@ import { DestinoViaje } from '../models/destino-viaje.model';
 })
 export class DestinoViajeComponent {
   @Input({ required: true }) destino!: DestinoViaje;
+  @Output() eliminar = new EventEmitter<void>();
+  @Output() votoAFavor = new EventEmitter<void>();
+  @Output() votoEnContra = new EventEmitter<void>();
   @HostBinding('class') cssClass = 'col-12 col-md-6 col-lg-4 mb-4';
 }

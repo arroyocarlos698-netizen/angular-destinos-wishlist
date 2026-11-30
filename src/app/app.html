@@ -1,4 +1,9 @@
 <main class="container content py-4">
   <h1 class="mb-4">Wish List: destinos por conocer</h1>
-  <app-lista-destinos></app-lista-destinos>
+  <nav class="mb-4 d-flex flex-wrap" aria-label="Navegación principal">
+    <a class="btn btn-outline-primary mr-2 mb-2" routerLink="/destinos">Destinos</a>
+    <a class="btn btn-outline-primary mr-2 mb-2" routerLink="/login">Iniciar sesión</a>
+    <a class="btn btn-outline-primary mb-2" routerLink="/panel">Panel protegido</a>
+  </nav>
+  <router-outlet></router-outlet>
 </main>
