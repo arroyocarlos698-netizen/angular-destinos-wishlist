@@ -4,7 +4,7 @@ import { Store } from '@ngrx/store';
 import { map, Observable, switchMap } from 'rxjs';
 import { DestinoViaje } from '../models/destino-viaje.model';
 import { seleccionarDestinos } from '../state/destinos.selectors';
-import { StyleSpecification } from 'maplibre-gl';
+import { StyleSpecification } from 'mapbox-gl';
 
 @Component({
   standalone: false,

@@ -19,7 +19,6 @@ import { DestinosEffects } from './state/destinos.effects';
 import { TranslatePipe, TranslateService, TranslateLoader, TranslationObject, provideTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { provideMaplibreWorker } from '@maplibre/ngx-maplibre-gl/config';
 
 @Injectable({ providedIn: 'root' })
 export class ApiTranslationLoader extends TranslateLoader {
@@ -46,7 +45,6 @@ export class ApiTranslationLoader extends TranslateLoader {
   ],
   providers: [
     ...provideTranslateService({ loader: provideTranslateLoader(ApiTranslationLoader), fallbackLang: 'es', lang: 'es' }),
-    provideMaplibreWorker('maplibre-gl-worker.mjs'),
   ],
   bootstrap: [App],
 })

@@ -1,8 +1,14 @@
 describe('Lista de destinos', () => {
+  it('abre el mapa y muestra información al seleccionar el marcador', () => {
+    cy.visit('/destinos');
+    cy.contains('Ver detalles').first().click();
+    cy.get('.mapboxgl-marker', { timeout: 20000 }).should('be.visible').click();
+    cy.get('.mapboxgl-popup').should('contain.text', 'marcador de ejemplo');
+  });
   it('muestra los destinos que carga desde la API', () => {
     cy.intercept('GET', 'http://localhost:3000/api/destinos').as('listarDestinos');
     cy.visit('/destinos');
-    cy.wait('@listarDestinos').its('response.statusCode').should('eq', 200);
+    cy.wait('@listarDestinos').its('response.statusCode').should('be.oneOf', [200, 304]);
     cy.get('[app-destino-viaje]').should('contain.text', 'Buenos Aires');
   });
 

@@ -6,7 +6,7 @@
       <p>Votos a favor: {{ destino.votosFavor }} · Votos en contra: {{ destino.votosContra }}</p>
       <h3 class="h5 mt-4">Mapa de países con datos abiertos</h3>
       <p>Este mapa de demostración muestra los límites de los países y un marcador en las coordenadas 0°, 0°.</p>
-      <mgl-map class="mapa-destino" [mapStyle]="mapStyle" [center]="center" [zoom]="1.4" aria-label="Mapa mundial con marcador">
+      <mgl-map class="mapa-destino" [style]="mapStyle" [center]="center" [zoom]="1.4" aria-label="Mapa mundial con marcador">
         <mgl-marker #marcador [lngLat]="[0, 0]"></mgl-marker>
         <mgl-popup [marker]="marcador" [closeOnClick]="false">
           <p class="mb-0">Hola mundo: marcador de ejemplo.</p>

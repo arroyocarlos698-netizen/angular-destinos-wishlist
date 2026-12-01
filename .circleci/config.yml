@@ -8,6 +8,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test -- --watch=false
+      - run: npm run test:jasmine
 workflows:
   comprobacion:
     jobs:
